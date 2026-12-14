@@ -1,0 +1,17 @@
+{
+  "name": "pdf-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PDF tools that run entirely in your browser: merge, split, extract, reorder, rotate, watermark, page numbers, images to PDF",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1"
+  },
+  "author": "Om Tayal",
+  "license": "MIT"
+}

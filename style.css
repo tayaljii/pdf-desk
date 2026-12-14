@@ -1,0 +1,156 @@
+:root {
+  --bg: #f6f5f2;
+  --card: #fff;
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #e3e1dc;
+  --accent: #c2410c;
+  --accent-soft: #fff1e8;
+  --radius: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.logo { color: var(--accent); font-size: 24px; }
+.promise { margin: 0; color: var(--muted); font-size: 14px; }
+
+.layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 28px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.tools { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 20px; }
+.tools button {
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tools button:hover { background: #ebe9e4; }
+.tools button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  min-width: 0;
+}
+.panel h1 { margin: 0 0 4px; font-size: 22px; }
+.blurb { margin: 0 0 20px; color: var(--muted); }
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--muted);
+  transition: border-color .15s, background .15s;
+}
+.drop strong { color: var(--accent); }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+
+.files { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.files li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.files .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files .meta { color: var(--muted); font-size: 13px; }
+.files button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 15px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.files button:hover { background: #ebe9e4; color: var(--ink); }
+
+.options { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 20px 0 0; }
+.options:empty { display: none; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.field.check { flex-direction: row; align-items: center; gap: 8px; }
+.field small { color: var(--muted); font-size: 12px; }
+.field input:not([type="checkbox"]), .field select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.field input[type="color"] { padding: 2px; height: 38px; }
+
+.actions { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+#run {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+#run:disabled { opacity: .45; cursor: not-allowed; }
+.status { font-size: 14px; color: var(--muted); }
+.status.error { color: #b91c1c; }
+
+.results { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.results a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #ecfdf3;
+  color: #116132;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.results a:hover { background: #d6f7e3; }
+
+.foot { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+.foot a { color: inherit; }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; margin-top: 16px; }
+  .tools { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .tools button { white-space: nowrap; }
+  .panel { padding: 20px; }
+}

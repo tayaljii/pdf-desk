@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Desk - PDF tools that stay on your computer</title>
+  <meta name="description" content="Merge, split, extract, rotate, watermark and number PDF pages in your browser. Nothing is uploaded.">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "pdf-lib": "./vendor/pdf-lib.esm.min.js" } }
+  </script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▤</span>
+      <span>PDF Desk</span>
+    </div>
+    <p class="promise">Your files never leave this browser tab.</p>
+  </header>
+
+  <main class="layout">
+    <nav class="tools" id="tools" aria-label="Tools"></nav>
+
+    <section class="panel" aria-live="polite">
+      <h1 id="tool-title"></h1>
+      <p id="tool-blurb" class="blurb"></p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="file-input" hidden>
+        <strong id="drop-label">Choose a file</strong>
+        <span>or drop it here</span>
+      </label>
+
+      <ul class="files" id="files"></ul>
+
+      <form id="options" class="options"></form>
+
+      <div class="actions">
+        <button id="run" type="button" disabled>Run</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <ul class="results" id="results"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Open source, MIT licensed. Built on <a href="https://pdf-lib.js.org" rel="noopener">pdf-lib</a>.
+  </footer>
+</body>
+</html>
